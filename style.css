@@ -1,0 +1,182 @@
+:root {
+    --board-bg: #e1b16a; /* Image jisa warm mustard/orange background */
+    --list-bg: #f5f6f8;
+    --card-bg: #ffffff;
+    --text-main: #2c3e50;
+    --text-muted: #7f8c8d;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+    background-color: var(--board-bg);
+    color: var(--text-main);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.navbar {
+    padding: 25px 40px 10px 40px;
+    text-align: left;
+}
+
+.navbar h1 {
+    color: white;
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.board-container {
+    flex-grow: 1;
+    display: flex;
+    align-items: flex-start;
+    padding: 20px 40px;
+    gap: 25px;
+    overflow-x: auto;
+}
+
+/* List Style */
+.list {
+    background-color: var(--list-bg);
+    width: 320px;
+    max-height: 85vh;
+    border-radius: 16px; /* Smooth rounded corners */
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    flex-shrink: 0;
+}
+
+.list-header {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+    padding-left: 5px;
+}
+
+.cards-container {
+    flex-grow: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    min-height: 50px;
+}
+
+/* Card Style */
+.card {
+    background-color: var(--card-bg);
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    cursor: grab;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.card:active {
+    cursor: grabbing;
+}
+
+.card.dragging {
+    opacity: 0.4;
+}
+
+/* Tags and Details within Card */
+.card-tag {
+    display: inline-block;
+    align-self: flex-start;
+    color: white;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 4px 12px;
+    border-radius: 20px;
+    text-transform: capitalize;
+}
+
+.card-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1e272e;
+}
+
+.card-date {
+    font-size: 12px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* Bottom Button Style */
+.add-card-btn {
+    background-color: #e2e4e9;
+    border: none;
+    border-radius: 8px;
+    color: #57606f;
+    cursor: pointer;
+    text-align: center;
+    padding: 12px;
+    margin-top: 15px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: background 0.2s;
+}
+
+.add-card-btn:hover {
+    background-color: #d2d4d9;
+}
+
+/* Modal Popup Styling */
+.modal {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+}
+
+.modal.hidden { display: none; }
+
+.modal-content {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    width: 320px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.modal-content input, .modal-content select {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.modal-actions button {
+    padding: 8px 15px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+#modal-submit-btn { background: #27ae60; color: white; }
+#modal-cancel-btn { background: #7f8c8d; color: white; }

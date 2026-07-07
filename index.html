@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Management Board</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <h1>Project Management</h1>
+    </header>
+
+    <main class="board-container">
+        <!-- Lists dynamically loaded via JS -->
+    </main>
+
+    <!-- Modal Form for Adding a Card -->
+    <div id="card-modal" class="modal hidden">
+        <div class="modal-content">
+            <h3>Add New Card</h3>
+            <input type="text" id="modal-card-text" placeholder="Card task or description...">
+            
+            <label>Select Tag Color:</label>
+            <select id="modal-card-tag">
+                <option value="#e67e22">Marketing (Orange)</option>
+                <option value="#2980b9">Design (Blue)</option>
+                <option value="#27ae60">Legal (Green)</option>
+                <option value="#8e44ad">Production (Purple)</option>
+                <option value="#0984e3">New (Light Blue)</option>
+            </select>
+
+            <input type="date" id="modal-card-date">
+            
+            <div class="modal-actions">
+                <button id="modal-submit-btn">Add Card</button>
+                <button id="modal-cancel-btn">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
